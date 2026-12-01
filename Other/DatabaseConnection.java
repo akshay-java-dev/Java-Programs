@@ -1,0 +1,21 @@
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class DatabaseConnection {
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/java_practice";
+        String user = "root";
+        String password = "your_password";
+
+        try (Connection con =
+                DriverManager.getConnection(url, user, password)) {
+
+            System.out.println("Database connected successfully!");
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
